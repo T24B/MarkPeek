@@ -5,6 +5,7 @@ import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
 import { syntaxHighlighting, HighlightStyle, indentOnInput } from '@codemirror/language';
 import { tags } from '@lezer/highlight';
 import { renderMarkdown } from './markdown.js';
+import { initTranslation } from './translation.js';
 import './styles.css';
 
 const api = window.markpeek;
@@ -22,6 +23,7 @@ const emptyOpenBtn = el('empty-open-btn');
 let filePath = null;
 let savedContent = '';
 let dirty = false;
+let translator = null;
 
 const mdHighlight = HighlightStyle.define([
   { tag: [tags.heading, tags.heading4, tags.heading5, tags.heading6], color: 'var(--syn-heading)', fontWeight: '700' },
@@ -74,10 +76,16 @@ const view = new EditorView({
   }),
 });
 
+translator = initTranslation({
+  getSource: () => view.state.doc.toString(),
+  getFilePath: () => filePath,
+});
+
 function onDocChanged() {
   const content = view.state.doc.toString();
   setDirty(content !== savedContent);
   renderPreview(content);
+  if (translator) translator.onSourceChanged();
 }
 
 function renderPreview(content) {
@@ -101,9 +109,11 @@ function updateUi() {
   dirtyBadge.hidden = !dirty;
   saveBtn.disabled = !filePath;
   emptyState.classList.toggle('hidden', !!filePath);
+  if (translator) translator.refresh();
 }
 
 function loadDocument(path, content) {
+  if (translator) translator.reset();
   filePath = path;
   savedContent = content;
   view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: content } });
