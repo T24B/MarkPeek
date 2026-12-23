@@ -1,0 +1,57 @@
+{
+  "name": "markpeek",
+  "version": "1.0.0",
+  "description": "MarkPeek - 极简 Markdown 编辑器",
+  "main": "src/main.js",
+  "author": "MarkPeek",
+  "private": true,
+  "scripts": {
+    "build:renderer": "node scripts/build.mjs",
+    "start": "npm run build:renderer && electron .",
+    "smoke": "npm run build:renderer && electron . --smoke-test",
+    "icon": "node scripts/make-icon.js",
+    "dist": "npm run build:renderer && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.markpeek.app",
+    "productName": "MarkPeek",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "src/main.js",
+      "src/preload.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "MarkPeek-${version}-Portable.exe"
+    }
+  },
+  "devDependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.4",
+    "@lezer/highlight": "^1.2.5",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "highlight.js": "^11.13.0",
+    "markdown-it": "^15.2.1",
+    "markdown-it-task-lists": "^2.1.1"
+  }
+}

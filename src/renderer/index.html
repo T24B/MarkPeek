@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' file: data: https: http:; style-src 'self' 'unsafe-inline'; font-src 'self' data:">
+  <title>MarkPeek</title>
+  <link rel="stylesheet" href="./renderer.css">
+</head>
+<body>
+  <div id="app">
+    <header id="toolbar">
+      <button id="open-btn" title="打开文件 (Ctrl+O)">打开</button>
+      <button id="save-btn" title="保存 (Ctrl+S)" disabled>保存</button>
+      <span id="doc-name"></span>
+      <span id="dirty-badge" hidden>未保存</span>
+    </header>
+    <main id="workspace">
+      <section id="editor-pane"></section>
+      <section id="preview-pane">
+        <article id="preview" class="markdown-body"></article>
+      </section>
+    </main>
+    <div id="empty-state">
+      <div class="empty-card">
+        <h1>MarkPeek</h1>
+        <p>打开一个 Markdown 文件开始编辑</p>
+        <button id="empty-open-btn">打开文件</button>
+        <p class="hint">也可以把 .md 文件拖到窗口中</p>
+      </div>
+    </div>
+  </div>
+  <script src="./renderer.js"></script>
+</body>
+</html>
