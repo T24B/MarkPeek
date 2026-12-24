@@ -31,6 +31,21 @@ const md = new MarkdownIt({
   },
 }).use(taskLists, { enabled: true });
 
+const defaultFence = md.renderer.rules.fence;
+md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+  const token = tokens[idx];
+  const language = (token.info || '').trim().split(/\s+/)[0].toLowerCase();
+  if (language === 'mermaid') {
+    return (
+      '<div class="mermaid-block">' +
+      `<pre class="mermaid-source"><code>${escapeHtml(token.content)}</code></pre>` +
+      '<div class="mermaid-output"></div>' +
+      '</div>\n'
+    );
+  }
+  return defaultFence(tokens, idx, options, env, self);
+};
+
 export function renderMarkdown(src, filePath) {
   const env = {};
   const tokens = md.parse(src, env);

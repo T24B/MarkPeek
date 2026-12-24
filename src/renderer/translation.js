@@ -1,4 +1,5 @@
 import { renderMarkdown } from './markdown.js';
+import { scheduleMermaid } from './mermaid.js';
 
 const el = (id) => document.getElementById(id);
 const api = window.markpeek;
@@ -68,6 +69,7 @@ export function initTranslation({ getSource, getFilePath }) {
     translateBtn.disabled = preparing || (!getFilePath() && !running);
     spinner.hidden = !running;
     translationPreview.innerHTML = translation.text ? renderMarkdown(translation.text, getFilePath()) : '';
+    if (translation.text) scheduleMermaid(translationPreview);
     translationEmpty.hidden = !(translation.status === 'idle' || (translation.status === 'done' && !translation.text));
     translationError.hidden = translation.status !== 'error';
     if (translation.error) errorText.textContent = translation.error;

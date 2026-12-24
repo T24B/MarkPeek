@@ -5,6 +5,7 @@ import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
 import { syntaxHighlighting, HighlightStyle, indentOnInput } from '@codemirror/language';
 import { tags } from '@lezer/highlight';
 import { renderMarkdown } from './markdown.js';
+import { scheduleMermaid } from './mermaid.js';
 import { initTranslation } from './translation.js';
 import './styles.css';
 
@@ -90,6 +91,7 @@ function onDocChanged() {
 
 function renderPreview(content) {
   previewEl.innerHTML = renderMarkdown(content, filePath);
+  scheduleMermaid(previewEl);
 }
 
 function baseName(p) {

@@ -694,6 +694,11 @@ async function runSmokeTest() {
     'const x = 1;',
     '```',
     '',
+    '```mermaid',
+    'flowchart LR',
+    '  A[开始] --> B[结束]',
+    '```',
+    '',
     '![图](./img.png)',
     '',
   ].join('\n');
@@ -744,6 +749,12 @@ async function runSmokeTest() {
     await js(`document.getElementById('open-btn').click()`);
     const opened = await waitFor(`!!document.querySelector('#preview h1')`);
     check('打开文件后预览出现内容', opened);
+
+    const mermaidDone = await waitFor(
+      `!!document.querySelector('#preview .mermaid-block[data-state="done"] svg')`,
+      10000
+    );
+    check('Mermaid 流程图渲染为 SVG', mermaidDone);
 
     const s1 = await js(`(() => {
       const q = (sel) => document.querySelector(sel);

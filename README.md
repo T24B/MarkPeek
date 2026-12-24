@@ -8,6 +8,7 @@
 
 - 左右分屏：左侧编辑（CodeMirror 6，Markdown 语法高亮），右侧实时预览
 - CommonMark + GFM：表格、任务列表、删除线、引用、代码块语法高亮（highlight.js）
+- 支持 ```` ```mermaid ```` 代码块渲染 Mermaid 流程图（随系统浅色 / 深色主题切换，语法错误时显示错误信息）
 - 打开文件：菜单「文件 → 打开」（`Ctrl+O`）、工具栏按钮、把 `.md` 文件拖进窗口
 - 保存文件：`Ctrl+S` 原地覆盖保存当前文件
 - 未保存保护：有更改时标题显示 `●`、工具栏显示"未保存"徽标；关闭窗口或切换文件时弹出「保存 / 不保存 / 取消」
@@ -49,7 +50,7 @@
 
 ## 下载 / 打包产物
 
-已打包的免安装版本位于 `release/MarkPeek-1.0.0-Portable.exe`，双击即用。
+已打包的免安装版本位于 `release/MarkPeek-1.2.0-Portable.exe`，双击即用。
 
 > 未配置代码签名，首次运行 Windows SmartScreen 可能提示，选择"仍要运行"即可。
 
@@ -80,6 +81,7 @@ npm run icon         # 重新生成应用图标 → build/icon.png
 - [CodeMirror 6](https://codemirror.net/)：编辑区
 - [markdown-it](https://github.com/markdown-it/markdown-it) + [markdown-it-task-lists](https://github.com/revin/markdown-it-task-lists)：Markdown 渲染
 - [highlight.js](https://highlightjs.org/)：代码块高亮
+- [mermaid](https://mermaid.js.org/)：流程图等图表的渲染
 - [esbuild](https://esbuild.github.io/)：渲染进程打包
 - [electron-builder](https://www.electron.build/)：Windows 免安装 exe 打包
 
@@ -102,6 +104,7 @@ MarkPeek/
         ├── index.js        # 编辑区、状态管理、打开/保存流程、拖放
         ├── translation.js  # 翻译 UI：原文/译文 tab、设置与引导弹窗、流式渲染
         ├── markdown.js     # markdown-it 渲染与本地图片路径解析
+        ├── mermaid.js      # Mermaid 图表异步渲染与主题切换
         └── styles.css      # 界面、预览排版、代码高亮、深浅主题变量
 ```
 
