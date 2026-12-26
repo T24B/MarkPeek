@@ -31,6 +31,28 @@ const md = new MarkdownIt({
   },
 }).use(taskLists, { enabled: true });
 
+function headingSlug(token) {
+  if (!token || !token.children) return '';
+  const text = token.children
+    .filter((c) => c.type === 'text' || c.type === 'code_inline')
+    .map((c) => c.content)
+    .join('');
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .replace(/\s+/g, '-');
+}
+
+md.renderer.rules.heading_open = (tokens, idx, options, env, self) => {
+  const base = headingSlug(tokens[idx + 1]) || 'section';
+  const counts = (env.slugCounts = env.slugCounts || {});
+  const n = counts[base] || 0;
+  counts[base] = n + 1;
+  tokens[idx].attrSet('id', n ? `${base}-${n}` : base);
+  return self.renderToken(tokens, idx, options);
+};
+
 const defaultFence = md.renderer.rules.fence;
 md.renderer.rules.fence = (tokens, idx, options, env, self) => {
   const token = tokens[idx];

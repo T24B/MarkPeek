@@ -8,6 +8,7 @@ const out = resolve(root, 'dist');
 
 mkdirSync(out, { recursive: true });
 
+//将src/renderer/index.js及其依赖都打包进dist/renderer.js
 await build({
   entryPoints: [resolve(root, 'src/renderer/index.js')],
   bundle: true,

@@ -133,14 +133,22 @@ async function saveCurrent() {
   return true;
 }
 
+/*
+* openFronDialog->confirmDiscard
+* */
+/*
+* 在打开新文件之前，先处理"当前文档有未保存修改"的问题。
+* */
 async function confirmDiscard() {
-  if (!dirty) return true;
-  const choice = await api.confirmUnsaved();
+  if (!dirty) return true;  //未改动之前打开的文件
+  const choice = await api.confirmUnsaved();  //
   if (choice === 'cancel') return false;
   if (choice === 'save') return await saveCurrent();
   return true;
 }
-
+/*
+* 点击打开后触发
+* */
 async function openFromDialog() {
   if (!(await confirmDiscard())) return;
   const res = await api.openDialog();
@@ -164,11 +172,20 @@ api.onMenuOpen(openFromDialog);
 api.onMenuSave(saveCurrent);
 api.onRequestContent(() => api.sendContent(view.state.doc.toString()));
 
-previewEl.addEventListener('click', (e) => {
+el('preview-scroll').addEventListener('click', (e) => {
   const a = e.target.closest('a');
   if (!a) return;
   e.preventDefault();
   const href = a.getAttribute('href') || '';
+  if (href.startsWith('#')) {
+    let id = href.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {}
+    const target = document.getElementById(id);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
   if (/^https?:\/\//i.test(href)) api.openExternal(href);
 });
 
